@@ -115,3 +115,8 @@ footer{background:rgba(10,2,6,.34);backdrop-filter:blur(10px);-webkit-backdrop-f
 input,select,textarea{background:rgba(247,243,236,.96);color:#16060c;border-color:rgba(247,243,236,.5)}
 .sizes button{border-color:rgba(247,243,236,.85);background:transparent;color:#f7f3ec}
 .sizes button.sel{background:#f7f3ec;color:#16060c}
+
+/* huong6 — imagem do hero reposta, vídeo continua fundo de todo o site */
+.hero{background:transparent}
+.hero img{opacity:0;transition:opacity 1.6s;transform:none!important;animation:none!important}
+.hero img.on{opacity:1}
