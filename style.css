@@ -23,3 +23,42 @@ footer{background:#111;color:#f7f3ec;padding:56px 28px;display:grid;grid-templat
 .prod{display:grid;grid-template-columns:1.1fr .9fr;gap:44px}.prod img.main{width:100%;aspect-ratio:3/4;object-fit:cover}.sizes{display:flex;gap:8px;margin:14px 0}.sizes button{border:1px solid #111;background:#fff;padding:10px 16px;cursor:pointer}.sizes button.sel{background:#111;color:#fff}
 .line{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ddd6c9}
 @media(max-width:760px){header{padding:14px 16px}nav{gap:12px}nav .hide{display:none}.logo{font-size:24px}.hero{height:78vh}.grid5{grid-template-columns:repeat(2,1fr)}.grid5 img{height:44vh}.journal{grid-template-columns:1fr}.prod{grid-template-columns:1fr}footer{grid-template-columns:1fr}section{padding:44px 16px}.shelf{grid-auto-columns:72vw}}
+
+/* huong2 — limpeza e animação */
+html{scroll-behavior:smooth}
+header{transition:padding .35s,box-shadow .35s,background .35s}
+header.scrolled{padding-top:10px;padding-bottom:10px;box-shadow:0 10px 30px rgba(17,17,17,.08)}
+nav a{position:relative;padding-bottom:3px}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:#111;transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hero img{transform:scale(1.02)}
+.hero img.on{animation:huongKen 7s ease forwards}
+@keyframes huongKen{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
+.hero .cap{animation:huongUp 1.1s cubic-bezier(.2,.7,.2,1) both .25s}
+.frame .cap{opacity:0;transform:translateY(26px);transition:opacity .9s ease .15s,transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.frame.in .cap{opacity:1;transform:none}
+.frame img{transform:scale(1.03);transition:transform 6s ease}
+.frame.in img{transform:scale(1.1)}
+@keyframes huongUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.btn{transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(17,17,17,.18)}
+.btn:active{transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.shelf{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelf::-webkit-scrollbar{display:none}
+.card .ph img{will-change:transform}
+.card:hover .ph img{transform:scale(1.06)}
+.grid5{overflow:hidden}
+.grid5 img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.grid5 img:hover{transform:scale(1.05)}
+.journal a{display:block;overflow:hidden}
+.journal img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.journal a:hover img{transform:scale(1.05)}
+footer a{transition:opacity .3s,transform .3s}
+footer a:hover{opacity:.65;transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.hero img.on,.hero .cap{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.shelf{scroll-snap-type:x proximity}
+@media(max-width:760px){header{padding:12px 10px}nav{gap:9px;font-size:10px;letter-spacing:.1em}.logo{font-size:20px;letter-spacing:.3em;text-indent:.3em}.hero .cap,.frame .cap{left:20px;bottom:24px;right:20px}}
+.shelf{scroll-behavior:auto}
+.shelf{scroll-snap-type:none}.card{scroll-snap-align:none}

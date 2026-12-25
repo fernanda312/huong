@@ -5,3 +5,18 @@ function adicionar(id,tam){let a=enc();let k=id+'|'+(tam||'');let f=a.find(i=>i.
 function fmt(v){return Number(v).toLocaleString('pt-PT')+' MT'}
 function card(p){return `<a class="card" href="produto.html?id=${p.id}"><div class="ph"><img src="${p.img}" alt="${p.nome}" loading="lazy"><img class="b" src="${p.img2}" alt="" loading="lazy"></div><h3>${p.nome}</h3><div class="price">${fmt(p.preco)}</div></a>`}
 document.addEventListener('DOMContentLoaded',()=>guardarEnc(enc()));
+
+/* huong2 — animação: revelar ao rolar, prateleiras a deslizar, header ao rolar */
+document.addEventListener('DOMContentLoaded',()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('section,.frame,.grid5,.journal a').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+  document.querySelectorAll('.shelf').forEach(sh=>{
+    [...sh.querySelectorAll('.card')].forEach((c,i)=>{c.classList.add('reveal');c.style.setProperty('--d',(i%6)*0.07+'s');io.observe(c)});
+    let pause=false;
+    ['pointerdown','touchstart','mouseenter'].forEach(ev=>sh.addEventListener(ev,()=>pause=true,{passive:true}));
+    ['pointerup','touchend','mouseleave'].forEach(ev=>sh.addEventListener(ev,()=>setTimeout(()=>pause=false,2500),{passive:true}));
+    (function slide(){if(!pause&&sh.scrollWidth>sh.clientWidth+8){sh.scrollLeft+=0.55;if(sh.scrollLeft>=sh.scrollWidth-sh.clientWidth-2)sh.scrollLeft=0}requestAnimationFrame(slide)})();
+  });
+  const hd=document.querySelector('header');
+  if(hd)addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>40),{passive:true});
+});
