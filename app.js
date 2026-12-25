@@ -23,3 +23,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 /* huong3 — menu compacto */
 (()=>{const hd=document.querySelector('header'),b=document.querySelector('.menuBtn');if(!hd||!b)return;b.addEventListener('click',()=>{const o=hd.classList.toggle('open');b.setAttribute('aria-expanded',o)});hd.querySelectorAll('.menuPanel a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');b.setAttribute('aria-expanded','false')}))})();
+
+/* huong5 — vídeo fixo como fundo de todo o site */
+(()=>{if(!window.HUONG_HERO_VIDEO||document.querySelector('.bgVideo'))return;
+const v=document.createElement('video');v.className='bgVideo';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.src=window.HUONG_HERO_VIDEO;
+const veil=document.createElement('div');veil.className='bgVeil';veil.setAttribute('aria-hidden','true');
+document.body.prepend(veil);document.body.prepend(v);
+const play=()=>{const p=v.play();if(p)p.catch(()=>{})};play();
+addEventListener('pointerdown',play,{once:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else play()});})();

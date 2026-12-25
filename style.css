@@ -87,3 +87,31 @@ header.open .menuPanel{display:flex;animation:huongUp .35s ease both}
 .hero{height:calc(100svh - 74px);min-height:520px;background:#000}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:760px){.hero{height:calc(100svh - 66px);min-height:500px}}
+
+/* huong5 — vídeo como fundo de todo o site (fixo atrás de tudo, não só no hero) */
+html{background:#16060c}
+body{background:transparent;color:#f7f3ec}
+.bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;pointer-events:none;background:#16060c}
+.bgVeil{position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,rgba(16,4,9,.04),rgba(16,4,9,.16) 55%,rgba(10,2,6,.30))}
+header{background:rgba(22,6,12,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(247,243,236,.22);color:#f7f3ec}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.menuBtn{border-color:rgba(247,243,236,.85)}
+.menuBtn span{background:#f7f3ec}
+.menuPanel{background:rgba(22,6,12,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(247,243,236,.22);color:#f7f3ec}
+.menuPanel a{border-bottom:1px solid rgba(247,243,236,.16)}
+nav a::after{background:#f7f3ec}
+.hero{background:transparent}
+.hero .cap{text-shadow:0 2px 26px rgba(0,0,0,.65)}
+section,.grid5{background:transparent}
+.sub{color:rgba(247,243,236,.78)}
+.card h3{color:#f7f3ec;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.price{color:rgba(247,243,236,.85)}
+.btn{background:#f7f3ec;color:#16060c;border-color:#f7f3ec}
+.btn.ghost{background:transparent;color:#f7f3ec;border-color:rgba(247,243,236,.85)}
+.btn.light{background:#f7f3ec;color:#16060c}
+footer{background:rgba(10,2,6,.34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(247,243,236,.18)}
+.wrap{color:#f7f3ec}
+.line{border-bottom:1px solid rgba(247,243,236,.25)}
+input,select,textarea{background:rgba(247,243,236,.96);color:#16060c;border-color:rgba(247,243,236,.5)}
+.sizes button{border-color:rgba(247,243,236,.85);background:transparent;color:#f7f3ec}
+.sizes button.sel{background:#f7f3ec;color:#16060c}
