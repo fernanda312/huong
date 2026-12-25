@@ -1,7 +1,6 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUONG Boutique | Moda Feminina Elegante e Moderna — HUONG Boutique</title><link rel="stylesheet" href="style.css?v=huong3"></head><body>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HUONG Boutique | Moda Feminina Elegante e Moderna — HUONG Boutique</title><link rel="stylesheet" href="style.css?v=huong4"></head><body>
 <header><button class="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="logo"><a href="index.html">HUONG</a></div><span></span><nav class="menuPanel"><a href="index.html#loja">Loja</a><a href="index.html#anti">Anti Glamour</a><a href="index.html#unveiled">Unveiled</a><a href="index.html#best">Mais vendidos</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
-<div class="hero"><img src="img:52-holiday26-home-desktop-H1146.jpg" class="on" alt="Coleção HUONG"><img src="img:55-holiday26-home-desktop-H2066.jpg" class="" alt="Coleção HUONG"><img src="img:49-holiday26-home-desktop-H0559.jpg" class="" alt="Coleção HUONG"><img src="img:54-holiday26-home-desktop-H1831.jpg" class="" alt="Coleção HUONG">
-<div class="cap"><p>Coleção de festa</p><h1>Elegância<br>sem esforço</h1></div></div>
+<div class="hero"><video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-label="HUONG"></video><div class="cap"><p>Coleção de festa</p><h1>Elegância<br>sem esforço</h1></div></div>
 <section id="loja"><div class="sec-head"><div><h2>Novidades</h2><p class="sub">Vestidos de seda e renda para a noite.</p></div></div><div class="shelf" id="shelf1"></div></section>
 <div class="grid5"><img src="img:57-holiday26-home-second-desktop-v2.jpg" alt="Editorial HUONG" loading="lazy"><img src="img:51-holiday26-home-desktop-H1039.jpg" alt="Editorial HUONG" loading="lazy"><img src="img:53-holiday26-home-desktop-H1626.jpg" alt="Editorial HUONG" loading="lazy"><img src="img:50-holiday26-home-desktop-H0591.jpg" alt="Editorial HUONG" loading="lazy"><img src="img:56-holiday26-home-desktop-H2207.jpg" alt="Editorial HUONG" loading="lazy"></div>
 <section id="anti" style="padding:0"><div class="frame"><img src="img:37-HUONG_Hero_Anti_Glamour_Desktop_Frame_V2_Nov2026.jpg" alt="Anti Glamour"><div class="cap"><h2>Anti Glamour</h2><p>Essenciais do dia a dia com um olhar dos anos 90.</p></div></div></section>
@@ -16,12 +15,12 @@
 <a href="#loja"><img src="img:53-holiday26-home-desktop-H1626.jpg" alt="Solstice Fever"><h3>Solstice Fever</h3><p class="sub">Verão 26</p></a>
 <a href="#loja"><img src="img:37-HUONG_Hero_Anti_Glamour_Desktop_Frame_V2_Nov2026.jpg" alt="The Arrival"><h3>The Arrival</h3><p class="sub">Festa 25</p></a></div></section>
 <footer><div><div class="logo" style="font-size:26px">HUONG</div><p>Moda feminina elegante e moderna. Seda, renda e alfaiataria com acabamento à mão.</p></div><div><b>Loja</b><a href="index.html#loja">Novidades</a><a href="index.html#anti">Anti Glamour</a><a href="index.html#unveiled">Unveiled</a><a href="index.html#best">Mais vendidos</a></div><div><b>Ajuda</b><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer>
-<script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="imagens.js"></script><script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=huong3"></script><script>
+<script src="hero-video.js?v=huong4"></script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="imagens.js"></script><script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=huong4"></script><script>
 let P=window.produtos;
 shelf1.innerHTML=P.slice(0,17).map(card).join('');
 shelf2.innerHTML=P.slice(0,10).concat(P.slice(17,21)).map(card).join('');
 shelf3.innerHTML=P.filter(p=>p.cat==='Renda'||p.cat==='Acessórios').map(card).join('');
 shelf4.innerHTML=P.filter(p=>p.cat==='Alfaiataria'||p.cat==='Blusas'||p.cat==='Tops'||p.cat==='Saias').map(card).join('');
 shelf5.innerHTML=[11,12,13,7,4,0,2,5].map(i=>card(P[i])).join('');
-let hi=0,himgs=document.querySelectorAll('.hero img');setInterval(()=>{himgs[hi].classList.remove('on');hi=(hi+1)%himgs.length;himgs[hi].classList.add('on')},4500);
+var hv=document.getElementById('heroVideo');if(hv&&window.HUONG_HERO_VIDEO){hv.src=window.HUONG_HERO_VIDEO;hv.play().catch(function(){});}
 </script></body></html>
