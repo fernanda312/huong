@@ -62,3 +62,23 @@ footer a:hover{opacity:.65;transform:translateX(3px)}
 @media(max-width:760px){header{padding:12px 10px}nav{gap:9px;font-size:10px;letter-spacing:.1em}.logo{font-size:20px;letter-spacing:.3em;text-indent:.3em}.hero .cap,.frame .cap{left:20px;bottom:24px;right:20px}}
 .shelf{scroll-behavior:auto}
 .shelf{scroll-snap-type:none}.card{scroll-snap-align:none}
+
+/* huong3 — cor original, sem zoom, botões compactos no menu, hero sem botões */
+body{background:#f7f3ec;color:#111}
+header{background:rgba(247,243,236,.97)}
+.hero img,.frame img,.card img,.grid5 img,.journal img,.prod img{transform:none!important;animation:none!important}
+.card:hover img,.card:hover .ph img,.grid5 img:hover,.journal a:hover img,.frame.in img{transform:none!important}
+.hero img{transition:opacity 1.6s}
+.frame img,.grid5 img,.journal img{transition:opacity .6s}
+.card img{transition:opacity .5s}
+.menuBtn{justify-self:start;width:40px;height:40px;border:1px solid #111;border-radius:50%;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+.menuBtn span{display:block;width:16px;height:1.5px;background:#111;transition:transform .3s,opacity .3s}
+header.open .menuBtn span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+header.open .menuBtn span:nth-child(2){opacity:0}
+header.open .menuBtn span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menuPanel{position:absolute;top:100%;left:0;right:0;background:#f7f3ec;border-bottom:1px solid #ddd6c9;flex-direction:column;gap:0;padding:10px 28px 18px;display:none;box-shadow:0 18px 30px rgba(17,17,17,.08)}
+header.open .menuPanel{display:flex;animation:huongUp .35s ease both}
+.menuPanel a{padding:11px 0;border-bottom:1px solid #e7dfd0;font-size:12px}
+.menuPanel a:last-child{border-bottom:0}
+.btn{padding:10px 18px;font-size:10px}
+@media(max-width:760px){.menuPanel{padding:8px 18px 14px}.logo{font-size:22px}}

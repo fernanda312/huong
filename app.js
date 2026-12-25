@@ -20,3 +20,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const hd=document.querySelector('header');
   if(hd)addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>40),{passive:true});
 });
+
+/* huong3 — menu compacto */
+(()=>{const hd=document.querySelector('header'),b=document.querySelector('.menuBtn');if(!hd||!b)return;b.addEventListener('click',()=>{const o=hd.classList.toggle('open');b.setAttribute('aria-expanded',o)});hd.querySelectorAll('.menuPanel a').forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');b.setAttribute('aria-expanded','false')}))})();
